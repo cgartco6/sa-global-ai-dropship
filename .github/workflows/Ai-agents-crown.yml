@@ -1,0 +1,16 @@
+name: AI Agents 6-Hour Pipeline
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # every 6 hours
+  workflow_dispatch:
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger AI agent pipeline
+        run: |
+          curl -fsS -X POST "${{ vars.APP_URL }}/api/agents/run-pipeline" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json"
